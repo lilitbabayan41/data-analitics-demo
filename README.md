@@ -8,6 +8,16 @@ analyzes safety by treatment arm and shows the results in a Streamlit app.
 
 ![Study overview](docs/screenshots/overview.jpg)
 
+## Video and slides
+
+| | English | Armenian |
+|---|---|---|
+| Video (1 minute) | [Watch](docs/demo_video.mp4) | [Watch](docs/demo_video_hy.mp4) |
+| Slides | [Open](https://claude.ai/artifact/Vp26MCTXrKHYRXw63dgcC4) | [Open](https://claude.ai/artifact/YbfotFNRNjxMNiXGMxdAcv) |
+| Live demo script | [Read](docs/demo_en.md) | [Read](docs/demo_hy.md) |
+
+The Armenian video has Armenian captions with English narration.
+
 ## Setup
 
 You need [uv](https://docs.astral.sh/uv/). Run these from the project folder.
