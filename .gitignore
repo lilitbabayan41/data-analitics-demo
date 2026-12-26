@@ -7,3 +7,4 @@ data/raw/
 *.duckdb
 *.duckdb.wal
 .claude/settings.local.json
+reports/weekly_*.md

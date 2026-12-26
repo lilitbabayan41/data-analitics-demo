@@ -1,0 +1,5 @@
+{
+  "name": "clinical-qc",
+  "version": "0.1.0",
+  "description": "SDTM data quality and safety review: skills, agents and hooks"
+}

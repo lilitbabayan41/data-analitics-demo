@@ -9,6 +9,8 @@ This is a training demo, not a source of clinical findings.
 
 - Install: `uv sync`
 - Test: `uv run pytest`
+- Report: `uv run python -m src.report` (needs a logged-in `claude` CLI)
+- Rebuild plugin after changing `.claude/`: `uv run python -m src.package_plugin`
 - Lint and format: `uv run ruff check .` and `uv run ruff format .`
 - UI (from Phase 4): `uv run streamlit run app/Home.py`
 
