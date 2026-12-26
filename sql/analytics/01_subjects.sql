@@ -2,8 +2,8 @@
 CREATE OR REPLACE VIEW analytics.subjects AS
 SELECT
     d.USUBJID,
-    d.ACTARM AS arm,  -- safety is analyzed by the treatment actually received
-    d.ARM AS planned_arm,
+    d.ARM AS arm,  -- as in ADaM, where TRT01A equals the planned treatment
+    d.ACTARM AS actual_arm,  -- differs for 12 high dose subjects
     d.AGE,
     d.SEX,
     d.RACE,

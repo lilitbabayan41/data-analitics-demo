@@ -32,7 +32,7 @@ def main() -> int:
 
     with duckdb.connect(str(DB_PATH), read_only=True) as con:
         subjects = con.execute(
-            "SELECT USUBJID, arm, planned_arm FROM analytics.subjects WHERE in_safety"
+            "SELECT USUBJID, arm FROM analytics.subjects WHERE in_safety"
         ).df()
         events = con.execute("SELECT arm, USUBJID FROM analytics.teae").df()
 
@@ -41,7 +41,7 @@ def main() -> int:
         compare("N, actual arm", by_arm(subjects, "arm"), by_arm(safety, "TRT01A")),
         compare(
             "N, planned arm",
-            by_arm(subjects, "planned_arm"),
+            by_arm(subjects, "arm"),
             by_arm(safety, "TRT01P"),
         ),
         compare("subjects with TEAE", by_arm(events, "arm"), by_arm(teae, "TRTA")),
