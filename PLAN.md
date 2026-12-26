@@ -95,9 +95,9 @@ Each phase ends with a check and a git commit.
 **Done when:** every planted error is found.
 
 ### Phase 3: Analysis
-- [ ] Views: demographics, disposition, AE incidence, AE severity, lab shift, vital sign trends
-- [ ] Count subjects, not events, for AE incidence; use the safety population as denominator
-- [ ] `analysis-reviewer` subagent checks the SQL
+- [x] Views: demographics, disposition, AE incidence, AE severity, lab shift, vital sign trends
+- [x] Count subjects, not events, for AE incidence; use the safety population as denominator
+- [x] `analysis-reviewer` subagent checks the SQL
 
 **Done when:** tests pass and key totals match the ADaM `ADSL` and `ADAE` datasets (download these two for checking only).
 

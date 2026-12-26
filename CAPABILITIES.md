@@ -10,3 +10,4 @@
 | MCP | `.mcp.json` (DuckDB, read-only) | Ask the database questions in plain English | Configured, not yet tried in a session |
 | Skill | `.claude/skills/validate-domain/` | One command to check a domain and explain findings | `/validate-domain AE`, not yet tried in a session |
 | Subagent | `.claude/agents/data-quality-checker.md` | Independent check with its own context | Not yet tried in a session |
+| Subagent | `.claude/agents/analysis-reviewer.md` | Review of the analysis SQL | Found fatal AEs not counted as serious, false 0% lab shifts and zeros loaded as 5.4e-79; fixed |

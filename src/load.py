@@ -13,8 +13,15 @@ DB_PATH = ROOT / "data" / "clinical.duckdb"
 DOMAINS = ("dm", "ae", "lb", "vs", "ex", "ds")
 
 
+def fix_zeros(frame: pd.DataFrame) -> pd.DataFrame:
+    """pandas reads an XPT zero as about 5.4e-79. Turn it back into 0."""
+    numbers = frame.select_dtypes("number").columns
+    frame[numbers] = frame[numbers].mask(frame[numbers].abs() < 1e-70, 0)
+    return frame
+
+
 def read_xpt(path: Path) -> pd.DataFrame:
-    return pd.read_sas(path, format="xport", encoding="cp1252")
+    return fix_zeros(pd.read_sas(path, format="xport", encoding="cp1252"))
 
 
 def load(

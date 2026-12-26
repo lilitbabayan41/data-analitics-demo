@@ -4,7 +4,7 @@ import duckdb
 import pandas as pd
 import pytest
 
-from src.load import DOMAINS, load
+from src.load import DOMAINS, fix_zeros, load
 
 
 def fake_reader(path: Path) -> pd.DataFrame:
@@ -28,3 +28,9 @@ def test_load_is_repeatable_and_nulls_empty_text(tmp_path: Path) -> None:
 def test_load_reports_missing_files(tmp_path: Path) -> None:
     with pytest.raises(FileNotFoundError, match="dm"):
         load(tmp_path, tmp_path / "test.duckdb", fake_reader)
+
+
+def test_xpt_zero_is_restored() -> None:
+    frame = fix_zeros(pd.DataFrame({"X": [5.4e-79, 1.5, None]}))
+    assert frame["X"].tolist()[:2] == [0, 1.5]
+    assert pd.isna(frame["X"][2])

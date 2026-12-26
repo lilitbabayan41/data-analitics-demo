@@ -121,6 +121,16 @@ def checks(domain: str) -> list[tuple[str, str, str, str]]:
             )
         )
 
+    if domain == "ae":
+        found.append(
+            (
+                "fatal_not_serious",
+                "error",
+                "'AESDTH is Y but AESER is N'",
+                f"FROM {table} WHERE r.AESDTH = 'Y' AND r.AESER = 'N'",
+            )
+        )
+
     if domain == "lb":
         found.append(
             (

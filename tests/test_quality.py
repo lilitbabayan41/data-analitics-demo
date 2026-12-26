@@ -26,6 +26,7 @@ CLEAN = {
         "AEENDTC": "2013-02-03",
         "AESEV": "MILD",
         "AESER": "N",
+        "AESDTH": "N",
     },
     "lb": {
         "USUBJID": "S1",
@@ -63,6 +64,7 @@ PLANTED = [
     ("ae", {"AESEQ": 3, "AEENDTC": "2013-01-15"}, "end_before_start"),
     ("ae", {"AESEQ": 4, "AESTDTC": "2013-01-02"}, "before_first_dose"),
     ("lb", {"LBSEQ": 2, "LBSTRESN": 99.0}, "out_of_range"),
+    ("ae", {"AESEQ": 5, "AESDTH": "Y"}, "fatal_not_serious"),
 ]
 
 
