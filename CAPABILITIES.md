@@ -1,18 +1,26 @@
 # Claude Code capabilities used
 
-| Capability | Where | Why | Evidence |
+| Capability | Where | Why | Evidence so far |
 |---|---|---|---|
-| Plan mode / planning | `PLAN.md` | Agree on scope before code | The plan file |
+| Planning | `PLAN.md` | Agree on scope before code | Phases followed in order, one commit or more each |
 | `CLAUDE.md` | Project root | Commands and conventions for every session | The file |
 | Rules | `.claude/rules/` | Standards applied by file path | Four rule files |
-| Permissions | `.claude/settings.json` | Deny edits to raw data | Deny rules |
-| Hooks | `.claude/hooks/protect_raw.py` | Block raw data edits with a reason | `tests/test_protect_raw.py` |
-| MCP | `.mcp.json` (DuckDB, read-only) | Ask the database questions in plain English | Configured, not yet tried in a session |
-| Skill | `.claude/skills/validate-domain/` | One command to check a domain and explain findings | `/validate-domain AE`, not yet tried in a session |
-| Subagent | `.claude/agents/data-quality-checker.md` | Independent check with its own context | Not yet tried in a session |
-| Subagent | `.claude/agents/analysis-reviewer.md` | Review of the analysis SQL | Found fatal AEs not counted as serious, false 0% lab shifts and zeros loaded as 5.4e-79; fixed |
-| Browser preview | `.claude/launch.json` | Claude opens and checks its own UI | Found cut-off values on two pages; fixed |
-| Hooks | `.claude/hooks/format.sh`, `run_tests.sh` | Format after edits; run tests when Claude finishes | `tests/test_hooks.py` |
-| Skill | `.claude/skills/safety-summary/` | Consistent safety summary | `/safety-summary` |
-| Headless mode | `src/report.py` (`claude -p`, no tools) | Scripted weekly report | Needs a run from a logged-in terminal |
-| Plugin | `plugin/` | Reuse in another project | `claude plugin validate plugin` passes |
+| Permissions | `.claude/settings.json` | Deny edits to raw data | A test write to `data/raw/` was refused |
+| Hook: protect | `.claude/hooks/protect_raw.py` | Block raw data edits with a reason | `tests/test_protect_raw.py` |
+| Hooks: format, test | `.claude/hooks/*.sh` | Format after edits, test when Claude finishes | `tests/test_hooks.py` |
+| Skills | `.claude/skills/` | `/validate-domain`, `/safety-summary` | Written; try before presenting |
+| Subagent: reviewer | `.claude/agents/analysis-reviewer.md` | Review of the analysis SQL | Found 3 fatal events not counted as serious, false 0% lab shifts, zeros loaded as 5.4e-79 |
+| Subagent: checker | `.claude/agents/data-quality-checker.md` | Independent data check | Written; try before presenting |
+| MCP | `.mcp.json` (DuckDB, read-only) | Ask the database questions in plain English | Configured; approve and try in a new session |
+| Browser preview | `.claude/launch.json` | Claude checks its own UI | Found cut-off values on two pages |
+| Headless mode | `src/report.py` (`claude -p`, no tools) | Scripted report | Code written; needs a signed-in terminal |
+| Plugin | `plugin/` | Reuse in another project | `claude plugin validate` passes |
+
+Not used in this project: plan mode, `/code-review` and saved memory.
+
+## Lessons
+
+- Check results against a second source. The ADaM comparison showed that the
+  views grouped 12 subjects differently from the study.
+- A separate reviewer finds what the author misses.
+- Keep source data read-only. The person runs the download.
