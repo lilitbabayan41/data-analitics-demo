@@ -12,7 +12,7 @@ TABLES = {
     "ex": "USUBJID, EXSTDTC",
     "ds": "USUBJID, DSCAT, DSDECOD",
     "ae": "USUBJID, AESEQ, AEBODSYS, AEDECOD, AESEV, AESER, AEREL, AESTDTC, AESDTH",
-    "lb": "USUBJID, LBTESTCD, LBBLFL, LBSTRESN, LBSTNRLO, LBSTNRHI, VISITNUM",
+    "lb": "USUBJID, LBTESTCD, LBBLFL, LBSTRESN, LBSTNRLO, LBSTNRHI, VISITNUM, LBTEST, LBSTRESU, VISIT",
     "vs": "USUBJID, VSTESTCD, VSSTRESU, VSSTRESN, VISITNUM, VISIT, VSPOS, VSBLFL",
 }
 NUMBERS = {"AGE", "AESEQ", "LBSTRESN", "LBSTNRLO", "LBSTNRHI", "VSSTRESN", "VISITNUM"}
@@ -37,10 +37,21 @@ ROWS = {
         event(4, "S2", "2013-02"),  # partial, clearly before
     ],
     "lb": [
-        ("S1", "ALT", "Y", 20, 6, 34, 1),
-        ("S1", "ALT", None, 99, 6, 34, 2),
-        ("S2", "ALT", "Y", 50, 6, 34, 1),  # already high at baseline
-        ("S2", "ALT", None, 60, 6, 34, 2),
+        ("S1", "ALT", "Y", 20, 6, 34, 1, "Alanine", "U/L", "WEEK"),
+        ("S1", "ALT", None, 99, 6, 34, 2, "Alanine", "U/L", "WEEK"),
+        (
+            "S2",
+            "ALT",
+            "Y",
+            50,
+            6,
+            34,
+            1,
+            "Alanine",
+            "U/L",
+            "WEEK",
+        ),  # already high at baseline
+        ("S2", "ALT", None, 60, 6, 34, 2, "Alanine", "U/L", "WEEK"),
     ],
     "vs": [
         ("S1", "PULSE", "BEATS/MIN", 60, 3, "BASELINE", "SUPINE", "Y"),
@@ -103,3 +114,8 @@ def test_lab_shift_skips_subjects_outside_at_baseline(db: Path) -> None:
 
 def test_vital_signs_average_within_subject(db: Path) -> None:
     assert query(db, "SELECT n, mean_value FROM analytics.vital_trends") == [(1, 70.0)]
+
+
+def test_lab_trend_averages_by_arm_and_visit(db: Path) -> None:
+    sql = "SELECT VISITNUM, n, mean_value FROM analytics.lab_trends ORDER BY VISITNUM"
+    assert query(db, sql) == [(1.0, 2, 35.0), (2.0, 2, 79.5)]

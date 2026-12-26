@@ -16,4 +16,7 @@ dev = [
 ]
 
 [tool.pytest.ini_options]
-pythonpath = ["."]
+pythonpath = [".", "app"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["common", "src"]

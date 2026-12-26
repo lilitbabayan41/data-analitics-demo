@@ -28,3 +28,5 @@ This is a training demo, not a source of clinical findings.
 - Database schemas: `raw` (as loaded), `analytics` (views), `dq` (quality issues).
 - The UI opens the database read-only.
 - When a phase is done, tick it in `PLAN.md` and update `CAPABILITIES.md`.
+
+@AGENTS.md

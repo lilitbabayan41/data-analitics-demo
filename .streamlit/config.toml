@@ -1,0 +1,10 @@
+[theme]
+# one light theme, so the arm colors are checked against one background
+base = "light"
+
+[server]
+headless = true
+address = "localhost"
+
+[browser]
+gatherUsageStats = false
