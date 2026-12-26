@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "duckdb": {
+      "command": "${HOME}/Library/Python/3.9/bin/uvx",
+      "args": [
+        "mcp-server-motherduck==1.1.1",
+        "--db-path",
+        "${HOME}/Projects/data-analitics-demo/data/clinical.duckdb"
+      ]
+    }
+  }
+}

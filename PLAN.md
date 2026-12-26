@@ -79,9 +79,9 @@ Each phase ends with a check and a git commit.
 **Done when:** an attempt to edit a file in `data/raw/` is blocked.
 
 ### Phase 1: Data and database
-- [ ] `download.py` fetches the six SDTM files
-- [ ] `load.py` builds the `raw` schema and can be re-run safely
-- [ ] Data dictionary for the tables and key columns
+- [x] `download.py` fetches the six SDTM files
+- [x] `load.py` builds the `raw` schema and can be re-run safely
+- [x] Data dictionary for the tables and key columns
 - [ ] Connect the DuckDB MCP server, read-only
 
 **Done when:** row counts in DuckDB match the source files.
