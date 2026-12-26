@@ -119,3 +119,10 @@ def test_vital_signs_average_within_subject(db: Path) -> None:
 def test_lab_trend_averages_by_arm_and_visit(db: Path) -> None:
     sql = "SELECT VISITNUM, n, mean_value FROM analytics.lab_trends ORDER BY VISITNUM"
     assert query(db, sql) == [(1.0, 2, 35.0), (2.0, 2, 79.5)]
+
+
+def test_missing_severity_is_not_counted_as_mild(db: Path) -> None:
+    with duckdb.connect(str(db)) as con:
+        con.execute("UPDATE raw.ae SET AESEV = NULL")
+    sql = "SELECT severity, subjects FROM analytics.ae_severity"
+    assert query(db, sql) == [("NOT RECORDED", 1)]

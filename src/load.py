@@ -24,6 +24,19 @@ def read_xpt(path: Path) -> pd.DataFrame:
     return fix_zeros(pd.read_sas(path, format="xport", encoding="cp1252"))
 
 
+def require_loaded(db_path: Path) -> None:
+    """Stop, without creating a file, if the data has not been loaded."""
+    found: set[str] = set()
+    if db_path.exists():
+        with duckdb.connect(str(db_path), read_only=True) as con:
+            rows = con.execute(
+                "SELECT table_name FROM duckdb_tables() WHERE schema_name = 'raw'"
+            ).fetchall()
+        found = {name for (name,) in rows}
+    if not set(DOMAINS) <= found:
+        raise FileNotFoundError("No data loaded. Run: python -m src.load")
+
+
 def load(
     raw_dir: Path = RAW_DIR,
     db_path: Path = DB_PATH,

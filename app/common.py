@@ -34,7 +34,8 @@ def header(title: str) -> None:
     st.title(title)
     st.caption(
         "Training demo on the public CDISC pilot study. Not a source of clinical "
-        "findings. Arms are planned treatment, as in ADaM."
+        "findings. Arms are planned treatment, as in ADaM. DM.ACTARM records low "
+        "dose as the actual treatment of 12 high dose subjects."
     )
     sizes = arm_sizes()
     st.markdown(

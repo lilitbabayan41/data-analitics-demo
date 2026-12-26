@@ -54,8 +54,10 @@ GROUP BY a.arm, a.big_n;
 CREATE OR REPLACE VIEW analytics.ae_severity AS
 SELECT
     w.arm,
-    CASE w.worst WHEN 3 THEN 'SEVERE' WHEN 2 THEN 'MODERATE' ELSE 'MILD' END
-        AS severity,
+    CASE w.worst
+        WHEN 3 THEN 'SEVERE' WHEN 2 THEN 'MODERATE' WHEN 1 THEN 'MILD'
+        ELSE 'NOT RECORDED'
+    END AS severity,
     COUNT(*) AS subjects,
     a.big_n,
     100.0 * COUNT(*) / a.big_n AS pct
@@ -63,7 +65,12 @@ FROM (
     SELECT
         arm,
         USUBJID,
-        MAX(CASE AESEV WHEN 'SEVERE' THEN 3 WHEN 'MODERATE' THEN 2 ELSE 1 END) AS worst
+        MAX(
+            CASE AESEV
+                WHEN 'SEVERE' THEN 3 WHEN 'MODERATE' THEN 2 WHEN 'MILD' THEN 1
+                ELSE 0
+            END
+        ) AS worst
     FROM analytics.teae
     GROUP BY arm, USUBJID
 ) AS w

@@ -5,12 +5,13 @@ from pathlib import Path
 
 import duckdb
 
-from src.load import DB_PATH, ROOT
+from src.load import DB_PATH, ROOT, require_loaded
 
 SQL_DIR = ROOT / "sql" / "analytics"
 
 
 def build(db_path: Path = DB_PATH) -> list[str]:
+    require_loaded(db_path)
     with duckdb.connect(str(db_path)) as con:
         con.begin()
         con.execute("CREATE SCHEMA IF NOT EXISTS analytics")
@@ -25,7 +26,12 @@ def build(db_path: Path = DB_PATH) -> list[str]:
 
 
 def main() -> int:
-    for name in build():
+    try:
+        names = build()
+    except FileNotFoundError as error:
+        print(error, file=sys.stderr)
+        return 1
+    for name in names:
         print(f"analytics.{name}")
     return 0
 

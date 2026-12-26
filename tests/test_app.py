@@ -55,3 +55,14 @@ def test_patient_profiles(index: int) -> None:
     app = open_page("patient")
     app.selectbox[0].select_index(index).run()
     assert not app.exception
+
+
+def test_header_footnotes_the_actual_arm() -> None:
+    assert "DM.ACTARM" in open_page("overview").caption[0].value
+
+
+def test_height_change_explains_the_missing_chart() -> None:
+    app = open_page("labs_vitals")
+    app.selectbox[1].select("HEIGHT").run()
+    app.toggle[0].set_value(True).run()
+    assert "No baseline" in app.info[-1].value

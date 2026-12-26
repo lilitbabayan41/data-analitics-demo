@@ -6,6 +6,7 @@ from pathlib import Path
 import duckdb
 import pytest
 
+from src.build import build
 from src.load import DB_PATH
 from src.quality import run_checks
 
@@ -65,6 +66,7 @@ PLANTED = [
     ("ae", {"AESEQ": 4, "AESTDTC": "2013-01-02"}, "before_first_dose"),
     ("lb", {"LBSEQ": 2, "LBSTRESN": 99.0}, "out_of_range"),
     ("ae", {"AESEQ": 5, "AESDTH": "Y"}, "fatal_not_serious"),
+    ("ae", {"AESEQ": 6, "AEENDTC": "2013-02-30"}, "invalid_date"),
 ]
 
 
@@ -147,3 +149,27 @@ def test_planted_errors_in_a_copy_of_the_study(tmp_path: Path) -> None:
     run_checks(copy)
     new = {(row[0], row[1]) for row in set(issues(copy)) - before}
     assert {(d.upper(), check) for d, _, check in PLANTED} <= new
+
+
+def test_partial_end_date_is_flagged(clean_db: Path) -> None:
+    with duckdb.connect(str(clean_db)) as con:
+        insert(con, "ae", CLEAN["ae"] | {"AESEQ": 2, "AEENDTC": "2013-02"})
+    run_checks(clean_db)
+    assert ("AE", "partial_date", "S1", "2") in issues(clean_db)
+
+
+def test_subject_without_a_complete_first_dose_is_flagged(clean_db: Path) -> None:
+    with duckdb.connect(str(clean_db)) as con:
+        con.execute("UPDATE raw.ex SET EXSTDTC = '2013-01'")
+    run_checks(clean_db)
+    found = [row for row in issues(clean_db) if row[1] == "no_first_dose"]
+    assert found == [("EX", "no_first_dose", "S1", "1")]
+
+
+def test_checks_before_load_create_no_database(tmp_path: Path) -> None:
+    missing = tmp_path / "none.duckdb"
+    with pytest.raises(FileNotFoundError, match="src.load"):
+        run_checks(missing)
+    with pytest.raises(FileNotFoundError, match="src.load"):
+        build(missing)
+    assert not missing.exists()

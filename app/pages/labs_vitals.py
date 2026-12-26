@@ -81,5 +81,9 @@ with vitals:
     suffix = f" ({unit.iloc[0]})" if len(unit) else ""
     value = "mean_change" if change else "mean_value"
     label = ("Mean change" if change else "Mean") + suffix
-    trend(data.dropna(subset=[value]), value, label)
+    rows = data.dropna(subset=[value])
+    if rows.empty:
+        st.info("No baseline recorded for this vital sign.")
+    else:
+        trend(rows, value, label)
     st.caption("Vital signs have no reference ranges in this study.")

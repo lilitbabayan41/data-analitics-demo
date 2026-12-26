@@ -8,7 +8,7 @@ from pathlib import Path
 
 import duckdb
 
-from src.load import DB_PATH, DOMAINS
+from src.load import DB_PATH, DOMAINS, require_loaded
 
 # Missing values: "required" is an error, "expected" is a warning
 REQUIRED = {
@@ -35,6 +35,13 @@ def full_date(column: str) -> str:
     """SQL date for a complete --DTC value. Partial dates give NULL, never a guess."""
     text = f"CAST({column} AS VARCHAR)"
     return f"CASE WHEN LENGTH({text}) >= 10 THEN TRY_CAST(LEFT({text}, 10) AS DATE) END"
+
+
+def date_columns(domain: str) -> list[str]:
+    columns = [START_DATES[domain]] if domain in START_DATES else []
+    if domain in DATE_PAIRS:
+        columns.append(DATE_PAIRS[domain][1])
+    return columns
 
 
 def checks(domain: str) -> list[tuple[str, str, str, str]]:
@@ -79,15 +86,25 @@ def checks(domain: str) -> list[tuple[str, str, str, str]]:
             )
         )
 
-    if domain in START_DATES:
-        start = START_DATES[domain]
-        text = f"CAST(r.{start} AS VARCHAR)"
+    for column in date_columns(domain):
+        text = f"CAST(r.{column} AS VARCHAR)"
         found.append(
             (
                 "partial_date",
                 "warning",
-                f"'{start} is partial: ' || {text}",
+                f"'{column} is partial: ' || {text}",
                 f"FROM {table} WHERE LENGTH({text}) < 10",
+            )
+        )
+        found.append(
+            (
+                "invalid_date",
+                "error",
+                f"'{column} is not a real date: ' || {text}",
+                (
+                    f"FROM {table} WHERE LENGTH({text}) >= 10 "
+                    f"AND TRY_CAST(LEFT({text}, 10) AS DATE) IS NULL"
+                ),
             )
         )
 
@@ -131,6 +148,22 @@ def checks(domain: str) -> list[tuple[str, str, str, str]]:
             )
         )
 
+    if domain == "ex":
+        # without it, none of the subject's events count as treatment-emergent
+        found.append(
+            (
+                "no_first_dose",
+                "error",
+                "'No complete dosing start date'",
+                (
+                    f"FROM {table} QUALIFY "
+                    f"COUNT({full_date('r.EXSTDTC')}) OVER "
+                    "(PARTITION BY r.USUBJID) = 0 AND ROW_NUMBER() OVER "
+                    "(PARTITION BY r.USUBJID ORDER BY r.EXSEQ) = 1"
+                ),
+            )
+        )
+
     if domain == "lb":
         found.append(
             (
@@ -157,6 +190,7 @@ def run_checks(db_path: Path = DB_PATH, domains: tuple[str, ...] = DOMAINS) -> N
     if unknown:
         raise ValueError(f"Unknown domain: {', '.join(unknown)}")
 
+    require_loaded(db_path)
     with duckdb.connect(str(db_path)) as con:
         con.begin()
         con.execute("CREATE SCHEMA IF NOT EXISTS dq")
@@ -179,7 +213,7 @@ def main(args: list[str]) -> int:
     domains = tuple(a.lower() for a in args) or DOMAINS
     try:
         run_checks(domains=domains)
-    except ValueError as error:
+    except (ValueError, FileNotFoundError) as error:
         print(error, file=sys.stderr)
         return 1
 

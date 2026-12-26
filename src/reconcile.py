@@ -38,9 +38,9 @@ def main() -> int:
 
     print(f"     {'check':22} {'arm':22} {'ours':>6} {'ADaM':>6}")
     results = [
-        compare("N, actual arm", by_arm(subjects, "arm"), by_arm(safety, "TRT01A")),
+        compare("N vs TRT01A", by_arm(subjects, "arm"), by_arm(safety, "TRT01A")),
         compare(
-            "N, planned arm",
+            "N vs TRT01P",
             by_arm(subjects, "arm"),
             by_arm(safety, "TRT01P"),
         ),

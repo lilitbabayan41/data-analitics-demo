@@ -90,9 +90,15 @@ figure = px.bar(
     x="arm",
     y="pct",
     color="severity",
-    category_orders=ARM_ORDER | {"severity": ["MILD", "MODERATE", "SEVERE"]},
+    category_orders=ARM_ORDER
+    | {"severity": ["MILD", "MODERATE", "SEVERE", "NOT RECORDED"]},
     # ordered values: one hue, light to dark
-    color_discrete_map={"MILD": "#a9cdf5", "MODERATE": "#4b93e3", "SEVERE": "#14518f"},
+    color_discrete_map={
+        "MILD": "#a9cdf5",
+        "MODERATE": "#4b93e3",
+        "SEVERE": "#14518f",
+        "NOT RECORDED": "#9a9a9a",
+    },
     hover_data={"subjects": True, "big_n": True, "pct": ":.1f"},
     labels={"pct": "% of subjects", "arm": "", "big_n": "N"},
 )

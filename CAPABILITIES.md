@@ -14,9 +14,10 @@
 | MCP | `.mcp.json` (DuckDB, read-only) | Ask the database questions in plain English | Configured; approve and try in a new session |
 | Browser preview | `.claude/launch.json` | Claude checks its own UI | Found cut-off values on two pages |
 | Headless mode | `src/report.py` (`claude -p`, no tools) | Scripted report | Code written; needs a signed-in terminal |
+| Code review | `/code-review medium src sql app` | Find bugs before presenting | 7 findings, all fixed: missing severity counted as mild, impossible dates not flagged, blank height chart and others |
+| Plan mode | `docs/review_fix_plan.md` | Agree on the fixes before any edit | Plan approved, then applied |
+| Memory | Claude Code's project memory, outside the repository | Keep a working preference between sessions | Saved: do one plan phase, then stop. Recall in a new session not yet tried |
 | Plugin | `plugin/` | Reuse in another project | `claude plugin validate` passes |
-
-Not used in this project: plan mode, `/code-review` and saved memory.
 
 ## Lessons
 
