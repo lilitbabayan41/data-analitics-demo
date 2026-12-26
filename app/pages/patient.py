@@ -17,13 +17,24 @@ subjects = query("SELECT * FROM analytics.subjects ORDER BY USUBJID")
 subject = st.selectbox("Subject", subjects["USUBJID"])
 person = subjects[subjects["USUBJID"] == subject].iloc[0]
 
-tiles = st.columns(4)
-tiles[0].metric("Age / sex", f"{person['AGE']:.0f} / {person['SEX']}")
-tiles[1].metric("Arm", person["arm"].replace("Xanomeline ", ""))
-tiles[2].metric("Actual arm", person["actual_arm"].replace("Xanomeline ", ""))
 first_dose = person["first_dose"]
-tiles[3].metric(
-    "First dose", "none" if pd.isna(first_dose) else f"{first_dose:%Y-%m-%d}"
+# a table, not large tiles: arm names are too long for them
+st.dataframe(
+    pd.DataFrame(
+        [
+            {
+                "Age": int(person["AGE"]),
+                "Sex": person["SEX"],
+                "Arm (planned)": person["arm"],
+                "Actual arm": person["actual_arm"],
+                "First dose": "none"
+                if pd.isna(first_dose)
+                else f"{first_dose:%Y-%m-%d}",
+            }
+        ]
+    ),
+    hide_index=True,
+    width="stretch",
 )
 
 exposure = query(

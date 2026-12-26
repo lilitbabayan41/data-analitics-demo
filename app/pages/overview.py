@@ -17,7 +17,8 @@ tiles = st.columns(4)
 tiles[0].metric("Screened", int(totals["screened"]))
 tiles[1].metric("Screen failures", int(totals["screened"] - totals["enrolled"]))
 tiles[2].metric("Safety population", int(totals["safety"]))
-tiles[3].metric("Completed", count_of(int(completed), int(totals["safety"])))
+share = 100 * completed / totals["safety"]
+tiles[3].metric(f"Completed (n={int(completed)})", f"{share:.0f}%")
 
 st.subheader("Demographics")
 age = query("SELECT * FROM analytics.demographics_age").set_index("arm")

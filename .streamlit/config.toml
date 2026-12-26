@@ -8,3 +8,7 @@ address = "localhost"
 
 [browser]
 gatherUsageStats = false
+
+[client]
+# hides the Deploy button
+toolbarMode = "minimal"
