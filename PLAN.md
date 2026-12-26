@@ -87,10 +87,10 @@ Each phase ends with a check and a git commit.
 **Done when:** row counts in DuckDB match the source files.
 
 ### Phase 2: Data quality
-- [ ] Build the `/validate-domain` skill and `data-quality-checker` subagent
-- [ ] Checks: missing required values, duplicate keys, subjects absent from `DM`, end date before start date, events before first dose, labs outside range
-- [ ] Save findings to `dq.issues` with severity
-- [ ] Plant a few known errors in a test copy, because the pilot data is fairly clean
+- [x] Build the `/validate-domain` skill and `data-quality-checker` subagent
+- [x] Checks: missing required values, duplicate keys, subjects absent from `DM`, end date before start date, events before first dose, labs outside range
+- [x] Save findings to `dq.issues` with severity
+- [x] Plant a few known errors in a test copy, because the pilot data is fairly clean
 
 **Done when:** every planted error is found.
 
